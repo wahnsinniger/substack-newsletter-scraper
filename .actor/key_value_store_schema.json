@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Substack Scraper Key-Value Store",
+  "collections": {
+    "summaries": {
+      "title": "Run Summaries",
+      "description": "Per-publication extraction statistics.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": ["application/json"]
+    }
+  }
+}

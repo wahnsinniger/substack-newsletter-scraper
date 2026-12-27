@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Substack Newsletter Scraper Output",
+  "description": "Structured Substack newsletter posts with engagement metrics, paywall flags, optional full text, and run summary.",
+  "type": "object",
+  "properties": {
+    "posts": {
+      "type": "string",
+      "title": "Substack posts",
+      "description": "Default dataset containing structured Substack posts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run summary & publication stats",
+      "description": "JSON summary with per-publication post counts and error diagnostics.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

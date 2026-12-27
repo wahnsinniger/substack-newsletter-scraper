@@ -1,0 +1,61 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "publication": { "type": "string", "description": "Publication hostname." },
+      "postId": { "type": ["integer", "string", "null"], "description": "Substack internal post ID." },
+      "slug": { "type": "string", "description": "Post URL slug." },
+      "title": { "type": "string", "description": "Article headline." },
+      "subtitle": { "type": "string", "description": "Article subtitle or deck." },
+      "url": { "type": "string", "description": "Canonical article URL." },
+      "publishedAt": { "type": "string", "description": "ISO-8601 publication timestamp." },
+      "author": { "type": "string", "description": "Primary author name." },
+      "type": { "type": "string", "description": "Content type (newsletter, podcast, thread)." },
+      "audience": { "type": "string", "description": "Audience access level (everyone, only_paid, etc.)." },
+      "isPaywalled": { "type": "boolean", "description": "True if full article requires paid subscription." },
+      "likesCount": { "type": ["integer", "null"], "description": "Reaction/like count." },
+      "commentsCount": { "type": ["integer", "null"], "description": "Public comment count." },
+      "restacksCount": { "type": ["integer", "null"], "description": "Substack Notes restack count." },
+      "wordCount": { "type": ["integer", "null"], "description": "Approximate word count." },
+      "excerpt": { "type": "string", "description": "Short preview snippet." },
+      "bodyText": { "type": ["string", "null"], "description": "Full cleaned plain-text article body when publicly available via RSS." },
+      "coverImage": { "type": ["string", "null"], "description": "Cover image URL if present." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Substack Posts",
+      "transformation": {
+        "fields": [
+          "publication",
+          "publishedAt",
+          "title",
+          "author",
+          "isPaywalled",
+          "likesCount",
+          "commentsCount",
+          "restacksCount",
+          "wordCount",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publication": { "label": "Publication", "format": "text" },
+          "publishedAt": { "label": "Published", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "author": { "label": "Author", "format": "text" },
+          "isPaywalled": { "label": "Paywalled", "format": "boolean" },
+          "likesCount": { "label": "Likes", "format": "number" },
+          "commentsCount": { "label": "Comments", "format": "number" },
+          "restacksCount": { "label": "Restacks", "format": "number" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

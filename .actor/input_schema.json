@@ -1,0 +1,55 @@
+{
+  "title": "Substack Newsletter & Posts Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "publications": {
+      "title": "Substack Publications (URLs or Slugs)",
+      "type": "array",
+      "description": "List of Substack URLs (e.g. https://www.lennysnewsletter.com, https://newsletter.pragmaticengineer.com) or subdomain slugs (e.g. platformer).",
+      "editor": "stringList",
+      "default": [
+        "https://newsletter.pragmaticengineer.com",
+        "https://www.lennysnewsletter.com"
+      ]
+    },
+    "sort": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Fetch newest posts or top/most popular posts.",
+      "editor": "select",
+      "enum": ["new", "top"],
+      "default": "new"
+    },
+    "maxPostsPerPublication": {
+      "title": "Max Posts per Publication",
+      "type": "integer",
+      "description": "Maximum posts to extract per publication.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 15
+    },
+    "audienceFilter": {
+      "title": "Paywall / Audience Filter",
+      "type": "string",
+      "description": "Filter by free public posts, paid-only posts, or all posts.",
+      "editor": "select",
+      "enum": ["all", "free_only", "paid_only"],
+      "default": "all"
+    },
+    "includeFreeFullText": {
+      "title": "Include Full Plain Text (via Public RSS)",
+      "type": "boolean",
+      "description": "Enrich free public posts with full cleaned plain-text body from the publication's RSS feed (ideal for RAG & LLM pipelines).",
+      "default": true
+    },
+    "keywords": {
+      "title": "Optional Keyword Filter",
+      "type": "array",
+      "description": "If provided, keep only posts matching ANY keyword in title, subtitle, or excerpt.",
+      "editor": "stringList",
+      "default": []
+    }
+  },
+  "required": ["publications"]
+}

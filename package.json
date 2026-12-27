@@ -1,0 +1,19 @@
+{
+  "name": "substack-newsletter-scraper",
+  "version": "0.1.0",
+  "description": "Zero-browser Substack newsletter & posts scraper API: extracts articles, engagement metrics (likes, comments, restacks), paywall status, authors, and optional full text for free posts. Pay-Per-Event & MCP-ready.",
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "mcp": "node src/mcp-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

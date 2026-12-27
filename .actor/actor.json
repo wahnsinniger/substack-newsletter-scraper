@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "substack-newsletter-scraper",
+  "title": "Substack Newsletter & Posts Scraper API (Zero-Browser + Engagement)",
+  "description": "Fast zero-browser Substack scraper for AI/RAG, market research & MCP agents (<256MB RAM). Extracts posts, likes, comments, restacks, paywall status, wordcount & free full text across custom-domain and *.substack.com publications. $0 on 0 hits.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
